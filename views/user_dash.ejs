@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<style>
+    table {
+        margin: auto;
+        width: 80%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        border: 1px solid bisque;
+        padding: 10px;
+        text-align: center;
+        color: rgb(231, 228, 222);
+    }
+
+
+    th {
+        background-color: rgb(20, 95, 76);
+        color: black;
+    }
+
+    .add_btn {
+        display: flex;
+        justify-content: center;
+        margin-top: 1cm;
+    }
+
+    .action_forms {
+        display: flex;
+        align-items: center;
+    }
+.search_form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1cm;
+}
+</style>
+
+<body bgcolor="#242323">
+    <form action="/" method="get" class="search_form">
+        <input type="text" name="search" placeholder="search" value="<%= search || '' %>">
+        
+        <button type="submit" style="background-color: rgb(20, 95, 76); color: black; font-size: medium;width: 2cm;height: 0.60cm;">submit</button>
+    </form>
+    <br><br>
+    <table>
+        <tr>
+            <th>Full name</th>
+            <th>Email</th>
+            <th>Circle</th>
+            <th>Level</th>
+            <th>Action</th>
+        </tr>
+
+        <% users.forEach(user=> { %>
+            <tr>
+                <td>
+                    <%= user.firstName %>
+                        <%= user.lastName %>
+                </td>
+                <td>
+                    <%= user.email %>
+                </td>
+                <td>
+                    <%= user.circle %>
+                </td>
+                <td>
+                    <%= user.level %>
+                </td>
+                <td>
+                    <div class="action_forms">
+                        <form action="/edit_user/<%=user._id%>" method="get">
+                            <button type="submit">edit</button>
+                        </form>
+                        <form action="/delete/<%= user._id %>" method="get">
+                            <button>delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+
+            <% }) %>
+
+    </table>
+
+    <form action="/add_user" method="get" class="add_btn">
+        <button style="background-color: rgb(20, 95, 76); color: black; font-size: large;width: 3cm;">
+            add user</button>
+    </form>
+
+
+    
+</body>
+
+</html>

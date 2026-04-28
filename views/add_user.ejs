@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Page</title>
+    <link rel="stylesheet" href="/style/add_user.css">
+
+</head>
+<style>
+    label {
+        font-size: larger;
+        color: aliceblue;
+
+    }
+
+    body {
+        text-align: center;
+    }
+
+    input {
+        width: 6cm;
+        height: 0.75cm;
+    }
+
+    #circle_selector {
+        width: 6cm;
+        height: 0.85cm;
+    }
+
+    #level_selector {
+        width: 6cm;
+        height: 0.85cm;
+    }
+</style>
+
+<body bgcolor="#242323" style="margin-top: 5%;">
+    <form action="/" method="post">
+        <label for="first-name">First Name</label>
+        <br>
+        <input type="text" name="firstName">
+        <br><br>
+        <label for="last-name">last Name</label>
+        <br>
+        <input type="text" name="lastName">
+        <br><br>
+        <label for="email">Email</label>
+        <br>
+        <input type="email" name="email">
+        <br><br>
+        <label for="phone">Telephone</label>
+        <br>
+        <input type="tel" name="phone">
+        <br><br>
+        <label for="circle">circle</label>
+        <br>
+        <select name="circle" id="circle_selector">
+            <option value="" disabled selected>select your circle</option>
+            <option value="dotnet">dotnet</option>
+            <option value="nodejs">nodejs</option>
+            <option value="php">php</option>
+            <option value="java">java</option>
+        </select>
+
+        <br><br>
+        <label for="level">Level</label>
+        <br>
+        <select name="level" id="level_selector">
+
+            <option value="" disabled selected>select your level</option>
+            <option value="beginner">beginner</option>
+            <option value="intermediate">intermediate</option>
+            <option value="advanced">advanced</option>
+        </select>
+        <br><br><br>
+        <button type="submit" style="background-color: rgb(20, 95, 76); color: black; font-size: large;width: 2cm;">
+            add
+        </button>
+    </form>
+<br><br><br>
+    <form action="/" method="get">
+        <button style="background-color: rgb(20, 95, 76); color: black; font-size: large;width: 3cm;">view users</button>
+    </form>
+</body>
+
+</html>
